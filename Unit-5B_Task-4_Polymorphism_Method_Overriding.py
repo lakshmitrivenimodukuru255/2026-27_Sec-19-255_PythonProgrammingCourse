@@ -1,15 +1,24 @@
-class Point:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
-    def __add__(self, other):
-        return Point(self.x + other.x, self.y + other.y)
-
-    def __str__(self):
-        return f"({self.x}, {self.y})"
+class Shape:
+    def area(self):
+        print("Undefined")
 
 
-p1 = Point(1, 2)
-p2 = Point(3, 4)
-print(p1 + p2)
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        print("Square:", self.side * self.side)
+
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        print("Circle:", 3.14 * self.r * self.r)
+
+
+shapes = [Square(4), Circle(3)]
+for s in shapes:
+    s.area()
